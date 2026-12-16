@@ -1,4 +1,5 @@
-name: Rl ai
+
+name: Build APK
 on:
   workflow_dispatch:
   push:
@@ -13,7 +14,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-       - name: Accept licenses
+      - name: Accept licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
       - uses: gradle/actions/setup-gradle@v4
         with:
