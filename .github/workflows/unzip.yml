@@ -1,0 +1,22 @@
+name: Unzip source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract
+        run: |
+          unzip -q GapleArrow-v0_9_0-source.zip -x "GapleArrow-v090/.github/*"
+          cp -r GapleArrow-v090/. .
+          rm -rf GapleArrow-v090 GapleArrow-v0_9_0-source.zip
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract GapleArrow v0.9.0 source"
+          git push
